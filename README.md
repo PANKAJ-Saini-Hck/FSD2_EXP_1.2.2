@@ -4,71 +4,197 @@
 
 # Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+# Experiment 1.2.2 – Memoized Selectors using Redux Toolkit and Reselect
 
-In the project directory, you can run:
+## Aim
+To optimize state access and improve application performance using memoized selectors and efficient rendering strategies.
 
-### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Software Requirements
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js
+- React.js
+- Redux Toolkit
+- React Redux
+- Reselect (createSelector)
+- Visual Studio Code
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Theory
 
-### `npm run build`
+In Redux applications, components often require only a small portion of the global state. Accessing and processing the state repeatedly may cause unnecessary computations and re-renders, reducing application performance.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A **Selector** is a function that extracts specific data from the Redux store.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+A **Memoized Selector** stores the previously computed result and recomputes it only when the relevant input state changes. This optimization is achieved using **Reselect's `createSelector()`**.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Memoized selectors help in:
 
-### `npm run eject`
+- Avoiding unnecessary calculations.
+- Improving rendering performance.
+- Computing derived state efficiently.
+- Making applications scalable and maintainable.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Derived state refers to data that is calculated from existing Redux state instead of storing duplicate information.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```text
+FSD2_EXP_1.2.2/
+│
+├── node_modules/
+├── public/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   └── store.js
+│   │
+│   ├── components/
+│   │   └── Filter.js
+│   │
+│   ├── features/
+│   │   └── posts/
+│   │       ├── PostsList.js
+│   │       ├── postsSlice.js
+│   │       └── selectors.js
+│   │
+│   ├── App.css
+│   ├── App.js
+│   ├── App.test.js
+│   ├── index.css
+│   ├── index.js
+│   ├── logo.svg
+│   ├── reportWebVitals.js
+│   └── setupTests.js
+│
+├── .gitignore
+├── package-lock.json
+├── package.json
+└── README.md
+```
 
-## Learn More
+### Folder Description
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Folder/File | Description |
+|--------------|-------------|
+| **node_modules/** | Contains all installed npm packages. |
+| **public/** | Stores static assets and `index.html`. |
+| **src/** | Main source code of the React application. |
+| **src/app/store.js** | Configures the Redux store. |
+| **src/components/Filter.js** | Filter component for selecting/filtering posts. |
+| **src/features/posts/postsSlice.js** | Redux slice containing posts state and reducers. |
+| **src/features/posts/selectors.js** | Memoized selectors created using `createSelector()`. |
+| **src/features/posts/PostsList.js** | Displays filtered posts using Redux selectors. |
+| **App.js** | Root React component. |
+| **App.css** | Styling for the application. |
+| **index.js** | Entry point of the React application. |
+| **index.css** | Global CSS styles. |
+| **App.test.js** | Test file for React components. |
+| **logo.svg** | React logo asset. |
+| **reportWebVitals.js** | Measures application performance. |
+| **setupTests.js** | Jest testing configuration. |
+| **package.json** | Project dependencies and scripts. |
+| **package-lock.json** | Exact dependency versions. |
+| **README.md** | Documentation of the project. |
+| **.gitignore** | Specifies files/folders ignored by Git. |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## Implementation Steps
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Step 1
+Create the Redux store using Redux Toolkit.
 
-### Making a Progressive Web App
+### Step 2
+Create a slice (`postsSlice.js`) to manage posts and filter state.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Step 3
+Define basic selectors to access Redux state.
 
-### Advanced Configuration
+### Step 4
+Create memoized selectors using `createSelector()`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Step 5
+Compute derived data such as filtered posts.
 
-### Deployment
+### Step 6
+Use `useSelector()` with memoized selectors inside React components.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Step 7
+Optimize rendering using `React.memo()` where required.
 
-### `npm run build` fails to minify
+### Step 8
+Run the application and observe that components re-render only when relevant state changes.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## Features
+
+- Redux Toolkit Store
+- Memoized Selectors
+- Derived State
+- Efficient State Access
+- Post Filtering
+- Reduced Re-rendering
+- Better Performance
+
+---
+
+## Files Description
+
+| File | Description |
+|------|-------------|
+| `store.js` | Configures Redux Store |
+| `postsSlice.js` | Contains posts state and reducers |
+| `selectors.js` | Implements memoized selectors using `createSelector` |
+| `PostsList.js` | Displays filtered posts using selectors |
+| `Filter.js` | Updates filter value |
+| `App.js` | Main application component |
+
+---
+
+## Sample Output
+
+- Displays a list of posts.
+- User selects a filter.
+- Memoized selector returns filtered posts.
+- Components re-render only when the filter or posts change.
+- Performance is improved by avoiding unnecessary computations.
+
+---
+
+## Expected Outcome
+
+- Efficient state access using selectors.
+- Reduced redundant computations.
+- Optimized rendering performance.
+- Better scalability for large React applications.
+- Improved maintainability using derived state.
+
+---
+
+
+## Technologies Used
+
+- React.js
+- Redux Toolkit
+- React Redux
+- Reselect (`createSelector`)
+- JavaScript (ES6)
+- CSS
+
+---
+
+## References
+
+- React Documentation
+- Redux Toolkit Documentation
+- React Redux Documentation
+- Reselect Documentation
