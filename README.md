@@ -2,7 +2,7 @@
 # UID: 24BCY70020
 # Section: 24BCY-2(A)NTPP
 
-# Getting Started with Create React App
+
 
 
 # Experiment 1.2.2 – Memoized Selectors using Redux Toolkit and Reselect
